@@ -15,3 +15,8 @@ Which isolate takes which component is decided by an `IsolateDistributor` compon
 
 ![Node Distributes Components](https://raw.githubusercontent.com/ahmadshahwan/cohorte-runtime/master/uml/Node%20Distribute%20Components.png)
 ![Voting for Isolates](https://raw.githubusercontent.com/ahmadshahwan/cohorte-runtime/master/uml/Distribute%20Components.png)
+
+## Update isolate's components
+For isolate that already exist, node composer sends a list of components to be instantiated to an `IsolateComposer` component.
+
+![Update Isolate](https://raw.githubusercontent.com/ahmadshahwan/cohorte-runtime/master/uml/Update%20Isolate's%20Components.png)
