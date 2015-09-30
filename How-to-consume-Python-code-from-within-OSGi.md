@@ -3,11 +3,12 @@ This tutorial shows how to consuming Python code from within OSGi in Cohorte.
 ![Consuming Python code from within OSGi in Cohorte](https://raw.githubusercontent.com/ahmadshahwan/images/master/cohorte/python_provides_java_consumes.png)
 
 This goes through 5 steps, that are detailed in the following sections.
-* Prepare an OSGi bundle
-* Add the JAR file to the classpath of the JVM
-* Add the package to OSGi's `Extra-Packages`
-* Implementation
-* Register Python implementation as an OSGi service
+* Prepare an OSGi bundle;
+* Add the JAR file to the classpath of the JVM;
+* Add the package to OSGi's `Extra-Packages`;
+* Implementation;
+* Register Python implementation as an OSGi service.
+
 ### Prepare an OSGi bundle
 This is necessary for compilation, and not for run time.
 
