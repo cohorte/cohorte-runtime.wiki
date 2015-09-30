@@ -63,4 +63,4 @@ class EventFactory(object):
         """
         return "Python Event Factory for Herald"
 ```
-### Enregistrer l'implémentation Python comme service OSGi
+### Register Python implementation as an OSGi service
