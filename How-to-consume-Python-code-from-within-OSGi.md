@@ -23,5 +23,44 @@ osgi_properties.put(
     "{0}; version=1.0.0, {1}; version=1.0.0"
     .format(PYTHON_BRIDGE_BUNDLE_API, HERALD_EVENT_BUNDLE_API))
 ```
-### Implémenter le service
+### Implementation
+To implement the following Java interface:
+```
+public interface IEventFactory {
+    IEvent createEvent();
+    void sleep(long aMilliseconds);
+}
+```
+Python code can go as follows:
+```
+class EventFactory(object):
+    """
+    Implementation of org.cohorte.herald.eventapi.IEventFactory
+    """
+    JAVA_INTERFACE = HERALD_EVENT_FACTORY_INTERFACE
+
+    def __init__(self, java_svc):
+        """
+        Sets up members
+        """
+        self._java = java_svc
+
+    def createEvent(self):
+        """
+        Creates an event for the Java world
+        """
+        return self._java.make_proxy(EventProxy())
+
+    def sleep(self, milliseconds):
+        """
+        Sleeps the given number of milliseconds
+        """
+        time.sleep(milliseconds / 1000.)
+
+    def toString(self):
+        """
+        Java toString() method
+        """
+        return "Python Event Factory for Herald"
+```
 ### Enregistrer l'implémentation Python comme service OSGi
