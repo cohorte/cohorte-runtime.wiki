@@ -64,3 +64,15 @@ class EventFactory(object):
         return "Python Event Factory for Herald"
 ```
 ### Register Python implementation as an OSGi service
+```
+# Make a Java proxy of the Herald bridge
+herald_java = self._java.make_proxy(EventFactory(self._java))
+
+# Register it to the framework
+props = self._java.load_class("java.util.Hashtable")()
+props.put("service.ranking", 1000)
+self._bridge_reg = context.registerService(
+    EventFactory.JAVA_INTERFACE, herald_java, props)
+```
+
+![Consuming Python code from within OSGi in Cohorte](https://raw.githubusercontent.com/ahmadshahwan/images/master/cohorte/python_provides_java_consumes.png)
